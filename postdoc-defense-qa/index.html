@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>博士后出站答辩 · 委员会定制问答练习系统</title>
+<style>
+:root {
+  --bg: #f4f6f9;
+  --card: #ffffff;
+  --text: #1c2434;
+  --text2: #647084;
+  --navy: #1b365d;
+  --navy-soft: #eef3fa;
+  --crimson: #9e1b32;
+  --crimson-soft: #fdf2f4;
+  --gold: #c88a12;
+  --gold-soft: #fef9ec;
+  --green: #1e824c;
+  --green-soft: #eef9f2;
+  --border: #e4e8f0;
+  --shadow: 0 4px 18px rgba(27,54,93,.07);
+  --radius: 16px;
+  --transition: .22s cubic-bezier(.4,0,.2,1);
+}
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.65;
+}
+.topbar {
+  background: linear-gradient(135deg, #162c4d 0%, #1b365d 60%, #2a4978 100%);
+  color: #fff;
+  padding: 22px 18px 20px;
+}
+.topbar-inner { max-width: 880px; margin: 0 auto; }
+.top-meta {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.badge-date {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22);
+  padding: 4px 12px; border-radius: 999px; font-size: 12px; color: #f1f5fb;
+}
+.top-actions { display: flex; gap: 8px; align-items: center; }
+.top-btn {
+  background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.25);
+  border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 600;
+  cursor: pointer; transition: var(--transition); font-family: inherit;
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.top-btn:hover { background: rgba(255,255,255,.25); }
+.top-btn.active { background: #fff; color: var(--navy); border-color: #fff; }
+.topbar h1 { font-size: 22px; font-weight: 700; letter-spacing: .3px; margin-bottom: 4px; }
+.topbar .sub { font-size: 13px; color: rgba(255,255,255,.82); }
+
+.container { max-width: 880px; margin: 0 auto; padding: 16px 16px 92px; }
+
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px;
+}
+.stat-card {
+  background: var(--card); border-radius: 12px; padding: 12px 10px;
+  box-shadow: var(--shadow); text-align: center; border: 1px solid var(--border);
+}
+.stat-card .num { font-size: 22px; font-weight: 800; color: var(--navy); line-height: 1.2; }
+.stat-card .num.accent { color: var(--crimson); }
+.stat-card .num.green { color: var(--green); }
+.stat-card .lbl { font-size: 11px; color: var(--text2); margin-top: 3px; }
+
+.controls {
+  background: var(--card); border-radius: 14px; padding: 12px 14px;
+  box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 16px;
+}
+.filter-row {
+  display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none;
+}
+.filter-row::-webkit-scrollbar { display: none; }
+.chip {
+  flex-shrink: 0; padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+  border: 1.5px solid var(--border); background: #fff; color: var(--text2);
+  cursor: pointer; transition: var(--transition); font-family: inherit;
+}
+.chip:hover { border-color: var(--navy); color: var(--navy); }
+.chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+.mode-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border);
+}
+.seg {
+  display: inline-flex; background: #eef1f6; border-radius: 10px; padding: 3px;
+}
+.seg button {
+  border: none; background: transparent; padding: 5px 12px; border-radius: 8px;
+  font-size: 12px; font-weight: 600; color: var(--text2); cursor: pointer; font-family: inherit;
+  transition: var(--transition);
+}
+.seg button.active { background: #fff; color: var(--navy); box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.timer-wrap { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text2); }
+.timer-num {
+  font-variant-numeric: tabular-nums; font-weight: 700; color: var(--navy);
+  background: var(--navy-soft); padding: 3px 10px; border-radius: 8px; min-width: 58px; text-align: center;
+}
+.timer-num.warn { background: var(--crimson-soft); color: var(--crimson); }
+.mini-btn {
+  border: 1px solid var(--border); background: #fff; color: var(--text);
+  border-radius: 8px; padding: 4px 10px; font-size: 12px; font-weight: 600;
+  cursor: pointer; font-family: inherit; transition: var(--transition);
+}
+.mini-btn:hover { border-color: var(--navy); color: var(--navy); }
+
+.card {
+  background: var(--card); border-radius: var(--radius); padding: 24px 24px 22px;
+  box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 16px;
+}
+.anim-in { animation: fadeUp .28s ease-out; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+.card-top {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.expert-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--navy-soft); color: var(--navy);
+  padding: 5px 12px 5px 6px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+}
+.expert-avatar {
+  width: 24px; height: 24px; border-radius: 50%; background: var(--navy); color: #fff;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;
+}
+.expert-pill.chair { background: var(--crimson-soft); color: var(--crimson); }
+.expert-pill.chair .expert-avatar { background: var(--crimson); }
+.card-right-meta { display: flex; align-items: center; gap: 8px; }
+.qid { font-size: 13px; font-weight: 800; color: var(--crimson); }
+.stars { color: #d8dce5; font-size: 14px; letter-spacing: 1px; }
+.stars .on { color: var(--gold); }
+
+.stepper {
+  display: flex; align-items: center; gap: 6px; margin-bottom: 14px;
+}
+.step-dot {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 5px;
+  padding: 6px 8px; border-radius: 9px; font-size: 12px; font-weight: 700;
+  background: #f1f3f7; color: #8c96a8; transition: var(--transition);
+}
+.step-dot.done { background: var(--navy-soft); color: var(--navy); }
+.step-dot.current { background: var(--navy); color: #fff; }
+.step-dot.ans-current { background: var(--crimson); color: #fff; }
+
+.section-block { margin-top: 14px; }
+.section-head {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;
+}
+.section-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 800; letter-spacing: .5px;
+  padding: 3px 10px; border-radius: 6px;
+}
+.tag-q { background: var(--navy-soft); color: var(--navy); }
+.tag-idea { background: var(--gold-soft); color: #9c6a06; border: 1px solid #f4dfb0; }
+.tag-ans { background: var(--crimson-soft); color: var(--crimson); border: 1px solid #f5ccd3; }
+.speak-mini {
+  border: none; background: #f2f4f8; color: var(--text2); border-radius: 999px;
+  padding: 3px 10px; font-size: 11.5px; cursor: pointer; font-family: inherit;
+}
+.speak-mini:hover { background: var(--navy-soft); color: var(--navy); }
+
+.question-text {
+  font-size: 17.5px; font-weight: 700; color: var(--text); line-height: 1.6;
+  margin-bottom: 10px;
+}
+.history-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+.q-badge {
+  display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+}
+.q-badge.l0 { background: #fde8e8; color: #c0392b; }
+.q-badge.l1 { background: #fef0de; color: #c86400; }
+.q-badge.l2 { background: #fef7d6; color: #9c7200; }
+.q-badge.l3 { background: #e3f5ea; color: #1a7a42; }
+.q-badge.l4 { background: #e3edff; color: #1b4f9c; }
+.q-badge.none { background: #f0f2f6; color: var(--text2); }
+
+.idea-box {
+  background: #fffcf4; border: 1px solid #f1dfba; border-left: 4px solid var(--gold);
+  border-radius: 12px; padding: 15px 16px; display: none;
+}
+.idea-box.show { display: block; animation: fadeUp .22s ease-out; }
+.intent-line {
+  font-size: 13px; color: #6e5a28; background: rgba(200,138,18,.08);
+  padding: 8px 11px; border-radius: 8px; margin-bottom: 11px; line-height: 1.55;
+}
+.idea-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.idea-list li {
+  display: flex; align-items: flex-start; gap: 9px; font-size: 14.2px; color: #2b2618; line-height: 1.6;
+}
+.idea-num {
+  flex-shrink: 0; width: 21px; height: 21px; border-radius: 50%;
+  background: var(--gold); color: #fff; font-size: 11.5px; font-weight: 800;
+  display: inline-flex; align-items: center; justify-content: center; margin-top: 2px;
+}
+.anchor-line {
+  margin-top: 11px; padding-top: 9px; border-top: 1px dashed #ebd5a6;
+  font-size: 12.2px; color: #7a6534;
+}
+
+.ans-box {
+  background: #fcfdfe; border: 1px solid #e6d8dc; border-left: 4px solid var(--crimson);
+  border-radius: 12px; padding: 16px 17px; display: none;
+}
+.ans-box.show { display: block; animation: fadeUp .24s ease-out; }
+.ans-para {
+  font-size: 15px; line-height: 1.85; color: #262b36; margin-bottom: 10px;
+}
+.ans-para:last-child { margin-bottom: 0; }
+
+.action-bar {
+  display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 18px;
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 11px 22px; border-radius: 12px; font-size: 14.5px; font-weight: 700;
+  cursor: pointer; border: none; transition: var(--transition); font-family: inherit;
+}
+.btn-idea { background: var(--gold); color: #fff; }
+.btn-idea:hover { background: #b1790d; transform: translateY(-1px); }
+.btn-ans { background: var(--crimson); color: #fff; }
+.btn-ans:hover { background: #811528; transform: translateY(-1px); }
+.btn-navy { background: var(--navy); color: #fff; }
+.btn-navy:hover { background: #142947; transform: translateY(-1px); }
+.btn-ghost { background: #f1f4f9; color: var(--navy); border: 1px solid #dce3ee; }
+.btn-ghost:hover { background: #e5ebf5; }
+.btn-sm { padding: 7px 13px; font-size: 12.5px; border-radius: 10px; }
+
+.prof-wrap {
+  margin-top: 18px; padding-top: 15px; border-top: 1px dashed var(--border); display: none;
+}
+.prof-wrap.show { display: block; animation: fadeUp .2s ease-out; }
+.prof-title { font-size: 13px; font-weight: 700; color: var(--text2); margin-bottom: 10px; }
+.prof-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.prof-btn {
+  padding: 10px 4px; border-radius: 10px; border: 1.5px solid transparent;
+  cursor: pointer; font-family: inherit; font-size: 12.5px; font-weight: 700;
+  text-align: center; transition: var(--transition);
+}
+.prof-btn .lv { display: block; font-size: 10.5px; font-weight: 600; opacity: .75; margin-top: 2px; }
+.prof-btn.l0 { background: #fff1f1; color: #c0392b; border-color: #f6c9c9; }
+.prof-btn.l0:hover { background: #c0392b; color: #fff; }
+.prof-btn.l1 { background: #fff5e8; color: #c86400; border-color: #f5d8b2; }
+.prof-btn.l1:hover { background: #c86400; color: #fff; }
+.prof-btn.l2 { background: #fffbe8; color: #9c7200; border-color: #f0e0a2; }
+.prof-btn.l2:hover { background: #b8860b; color: #fff; }
+.prof-btn.l3 { background: #eefaf2; color: #1a7a42; border-color: #bde6cc; }
+.prof-btn.l3:hover { background: #1e824c; color: #fff; }
+.prof-btn.l4 { background: #eef4ff; color: #1b4f9c; border-color: #c2d7fa; }
+.prof-btn.l4:hover { background: #1b4f9c; color: #fff; }
+
+.seq-nav {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);
+}
+
+.fab {
+  position: fixed; right: 20px; bottom: 22px; height: 48px; padding: 0 18px;
+  border-radius: 999px; background: var(--navy); color: #fff; border: none;
+  font-size: 13.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+  box-shadow: 0 6px 20px rgba(27,54,93,.34); z-index: 100;
+  display: inline-flex; align-items: center; gap: 7px; transition: var(--transition);
+}
+.fab:hover { transform: translateY(-2px); background: var(--crimson); }
+
+.overlay {
+  position: fixed; inset: 0; background: rgba(15,23,42,.5); z-index: 200;
+  display: none; backdrop-filter: blur(2px);
+}
+.overlay.show { display: block; }
+.drawer {
+  position: fixed; top: 0; right: 0; width: 470px; max-width: 94vw; height: 100vh;
+  background: var(--card); z-index: 201; overflow-y: auto; padding: 24px 20px 40px;
+  box-shadow: -6px 0 28px rgba(0,0,0,.16);
+}
+.drawer-head {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px;
+  padding-bottom: 12px; border-bottom: 1px solid var(--border);
+}
+.drawer-head h2 { font-size: 18px; color: var(--navy); }
+.close-btn {
+  width: 34px; height: 34px; border-radius: 50%; border: none; background: #f1f3f7;
+  font-size: 18px; cursor: pointer; color: var(--text);
+}
+.dash-block { margin-bottom: 22px; }
+.dash-block h3 { font-size: 14px; color: var(--navy); margin-bottom: 10px; font-weight: 700; }
+
+.bar-row { margin-bottom: 10px; }
+.bar-meta { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; color: var(--text); }
+.bar-track { height: 9px; background: #edf0f5; border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; transition: width .35s ease; }
+
+.q-list-item {
+  display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 10px;
+  cursor: pointer; border: 1px solid transparent; transition: var(--transition); margin-bottom: 5px;
+}
+.q-list-item:hover { background: #f5f7fb; border-color: var(--border); }
+.q-list-item .id { font-weight: 800; color: var(--crimson); font-size: 12.5px; min-width: 30px; }
+.q-list-item .title { flex: 1; font-size: 12.8px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.q-list-item .who { font-size: 11px; color: var(--text2); background: #eef1f6; padding: 2px 7px; border-radius: 6px; }
+
+.cheat-card {
+  background: #f8fafc; border: 1px solid var(--border); border-radius: 12px;
+  padding: 13px 14px; margin-bottom: 10px;
+}
+.cheat-card h4 { font-size: 14px; color: var(--navy); margin-bottom: 4px; }
+.cheat-card .meta { font-size: 12px; color: var(--crimson); font-weight: 600; margin-bottom: 5px; }
+.cheat-card p { font-size: 12.8px; color: var(--text2); line-height: 1.55; }
+.iron-box {
+  background: var(--navy-soft); border: 1px solid #cbd9ef; border-radius: 12px; padding: 13px 14px;
+  margin-bottom: 12px; font-size: 13px; color: var(--navy); line-height: 1.65;
+}
+.iron-box strong { color: var(--crimson); }
+
+.kbd-hint { font-size: 11.5px; color: var(--text2); margin-top: 8px; }
+.completion { text-align: center; padding: 34px 20px; }
+.completion .trophy { font-size: 46px; margin-bottom: 10px; }
+
+@media (max-width: 640px) {
+  .topbar h1 { font-size: 18.5px; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .card { padding: 18px 16px; }
+  .question-text { font-size: 16px; }
+  .prof-grid { grid-template-columns: repeat(3, 1fr); }
+  .kbd-hint { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="top-meta">
+      <span class="badge-date">📅 12月4日（周五）8:30 · 平原楼201</span>
+      <div class="top-actions">
+        <button class="top-btn" onclick="openCheat()">🧭 委员雷达 &amp; 铁数</button>
+        <button class="top-btn" id="ttsToggleBtn" onclick="toggleTTS()">🔇 朗读：关</button>
+      </div>
+    </div>
+    <h1>博士后出站答辩 · 委员会定制问答练习</h1>
+    <div class="sub">虚拟仿真技术赋能高校“音乐鉴赏”课程思政研究 ｜ 题目 → 思路 → 答案三阶训练</div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="stats-grid" id="statsGrid"></div>
+
+  <div class="controls">
+    <div class="filter-row" id="filterRow"></div>
+    <div class="mode-row">
+      <div class="seg">
+        <button id="modeSmart" class="active" onclick="setMode('smart')">🎯 智能抽题</button>
+        <button id="modeSeq" onclick="setMode('seq')">📖 顺序精练</button>
+        <button id="modeRecite" onclick="setMode('recite')">👁️ 展开背诵</button>
+      </div>
+      <div class="timer-wrap">
+        <span>口述计时</span>
+        <span class="timer-num" id="timerDisplay">01:30</span>
+        <button class="mini-btn" id="timerBtn" onclick="toggleTimer()">开始</button>
+        <button class="mini-btn" onclick="resetTimer()">重置</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mainArea"></div>
+</div>
+
+<button class="fab" onclick="openDash()">📊 进度看板</button>
+
+<div class="overlay" id="dashOverlay" onclick="if(event.target===this)closeDash()">
+  <div class="drawer">
+    <div class="drawer-head">
+      <h2>📊 备答进度与薄弱题雷达</h2>
+      <button class="close-btn" onclick="closeDash()">&times;</button>
+    </div>
+    <div class="dash-block">
+      <h3>按委员视角掌握度</h3>
+      <div id="expertBars"></div>
+    </div>
+    <div class="dash-block">
+      <h3>16道定制题逐题清单（点击直达）</h3>
+      <div id="qDetailList"></div>
+    </div>
+    <div style="margin-top:16px;text-align:center;">
+      <button class="btn btn-ghost btn-sm" onclick="confirmReset()">重置全部练习记录</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="cheatOverlay" onclick="if(event.target===this)closeCheat()">
+  <div class="drawer">
+    <div class="drawer-head">
+      <h2>🧭 进场前5分钟护身符</h2>
+      <button class="close-btn" onclick="closeCheat()">&times;</button>
+    </div>
+    <div class="iron-box">
+      <strong>【三条主线随时托底】</strong><br>
+      ① 学科主线：<strong>价值目标统摄技术应用</strong><br>
+      ② 机理主线：<strong>审美感知 → 文化理解 → 价值辨析 → 反思表达</strong><br>
+      ③ 边界主线：<strong>多源证据分级，只说证据托得住的话</strong><br><br>
+      <strong>【三组铁数一口报准】</strong><br>
+      • 平台运行：截至今年6月15日访问操作 <strong>6152次</strong>，校外占 <strong>53.5%</strong>（991人次）<br>
+      • 动机前后测（n=96）：<strong>Z = −8.516，p &lt; 0.001，R² = 0.831</strong><br>
+      • 文化认同（n=134 / 清洗112）：认知 <strong>4.593</strong>、情感 <strong>4.475</strong>、行为倾向 <strong>4.100</strong>，情感→行为 <strong>β = 0.504</strong><br>
+      • 官方认定：教高〔2025〕198号验收优秀、省教创赛一等奖、2026“人工智能+”虚拟仿真拟立项（全省70项/择优推荐40项）
+    </div>
+    <div class="dash-block">
+      <h3>五位答辩委员画像与靶点</h3>
+      <div id="expertProfiles"></div>
+    </div>
+    <div class="dash-block">
+      <h3>三条防翻车黄金心法</h3>
+      <div class="cheat-card">
+        <p><strong>1. 先接立场、绝不硬顶：</strong>遇到犀利质疑（因果推断、理论深度、技术异化），先肯定问题切中核心，再亮出报告里早已写明的边界声明与分层设计。</p>
+      </div>
+      <div class="cheat-card">
+        <p><strong>2. 把“证据克制”变成最大加分项：</strong>主动区分建设层、行为层、动机关联层与基线结构层，绝不夸大成强因果，马学科与哲学专家最认这种严密学风。</p>
+      </div>
+      <div class="cheat-card">
+        <p><strong>3. 音乐本体与思政引领双脚落地：</strong>讲清楚“先听懂河南坠子的唱腔与乡土深情，再抵达家国情怀与焦裕禄精神”，不贴标签，也不丢音乐本体。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const EXPERTS = [
+  { key: 'all', label: '全部16题', short: '全部' },
+  { key: 'oujian', label: '欧健（主席）', short: '欧健', role: '答辩主席 · 河南大学马院 教授/博导', bg: '马克思主义中国化、党史党建、习思想概论、国社科评审专家；专研“第二个结合”与延安时期民众政治认同路径，强调真问题导向。', target: '“第二个结合”落细、审美感动→政治/价值认同转化、马学科真问题定位。', chair: true },
+  { key: 'linzhiyou', label: '林志友', short: '林志友', role: '答辩委员 · 河南大学马院 二级教授/博导', bg: '河大马理论一级学科带头人、全国文化名家、国社科重大首席专家；深耕马原、马克思主义中国化与经典文本叙事。', target: '三类理论资源逻辑层级、马克思视野下的技术异化、地方个案外推边界。' },
+  { key: 'yubaogang', label: '余保刚', short: '余保刚', role: '答辩委员 · 河师大马院 副院长/教授/博导', bg: '南师大马原博士，深耕主流意识形态叙事化传播、消费主义思潮批判、习近平文化思想与新时代文艺研究；熟悉本项目建设。', target: '防范消费主义打卡消解、审美自律与意识形态引领张力、文化认同“知行落差”。' },
+  { key: 'jiangzhanfeng', label: '蒋占峰', short: '蒋占峰', role: '答辩委员 · 河师大马院 书记/院长/教授', bg: '教育部示范马院带头人、省大中小学思政课一体化指导组组长、省高校课程思政示范中心主任；项目团队成员。', target: '课程思政与思政课程本质分工、离队可复制推广、师范生对接大中小学思政一体化。' },
+  { key: 'wangcong', label: '王聪', short: '王聪', role: '答辩委员 · 河师大马院 副教授/博导', bg: '南师大外国哲学博士，专攻马科哲、分析哲学、逻辑哲学、人工智能哲学与批判性思维（代表作《奎因的科学证据观》）。', target: '单组前后测/横断面因果推断边界、“融智”多智能体伦理与责任主体、“赋能”操作界定。' },
+  { key: 'common', label: '收官必考', short: '通用', role: '委员会共性收官题', bg: '所有博士后出站答辩尾声的高频必问题，考察后续科研延展与实证升级规划。', target: '研究限度反思与出站后准实验追踪、项目转化路径。' }
+];
+
+const QUESTIONS = [
+  {
+    id: 'Q1', expert: 'oujian', expertName: '欧健（主席）', chair: true, stars: 5,
+    dimension: '“第二个结合”落细',
+    question: '你把非遗曲艺河南坠子和虚拟仿真技术结合进高校美育课程，这与“第二个结合”之间究竟是什么学理关系？如何避免把“第二个结合”仅仅当作政策大帽子？',
+    intent: '欧健教授专研“第二个结合”的价值意蕴，极其看重传统文化“两创”与马克思主义的契合点是否真正落到具体对象上，而不是外部贴政策标签。',
+    outline: [
+      '先定调：避免喊口号的关键，是把“第二个结合”转化为音乐作品内部可分析的契合点，而非外部硬贴。',
+      '双案例拆解：《岳母刺字》用历史唯物主义辨析传统忠义伦理的当代家国转化；《一片丹心焦裕禄》用中原民间曲艺活化共产党人精神谱系，实现“双向活化”。',
+      '给技术定位：虚拟仿真不是炫技，而是创造性转化的当代审美媒介——把大学生原本听不懂、进不去的地方曲艺语境，转为可听辨、可互动、可辨析的审美经验。'
+    ],
+    answer: [
+      '“谢谢欧老师。这个问题正是我在第二章和第五章里反复抠的重点。我认为避免喊口号的关键，是把‘第二个结合’从宏观话语转化为音乐作品内部可分析的契合点，而不是外部贴标签。”',
+      '“具体到我做的两个实验：一是《岳母刺字》，它承载的是中华优秀传统文化里的家国忠义伦理，我用虚拟仿真还原北宋历史语境和河南坠子的板式唱腔，不是搞复古猎奇，而是引导学生用历史唯物主义眼光，去辨析传统‘忠孝’观在当代怎样转化为人民立场和家国情怀；二是《一片丹心焦裕禄》，它是用中原民间曲艺形态来叙事中国共产党人的革命与建设精神，本身就是马克思主义人民立场同地方非遗艺术形态的‘双向活化’。”',
+      '“技术在这里承担的不是炫技，而是创造性转化的媒介条件——它把今天大学生原本听不懂、进不去的地方曲艺语境，转化成了可听辨、可互动、可辨析的当代审美经验。”'
+    ],
+    anchor: '第二章第二、三节（礼乐教化与中华美育精神现代转化）、第五章第二节两个河南坠子内容实验。'
+  },
+  {
+    id: 'Q2', expert: 'oujian', expertName: '欧健（主席）', chair: true, stars: 5,
+    dimension: '审美感动→价值认同',
+    question: '从“审美感动”到“政治认同/价值认同”中间其实隔着很长一段距离。你在报告里也说情绪唤起不等于价值认同，那你认为音乐鉴赏中的价值认同到底是怎么生成的？',
+    intent: '欧健教授长期研究延安时期中国共产党增进民众政治认同的路径，深知文艺感动只是起点，稳定认同必须有清晰的中介机制与组织保障。',
+    outline: [
+      '先认可边界：听一段河南坠子或看三维场景掉眼泪，只是即时情绪唤起，下课就可能消散，不能等同于价值认同。',
+      '亮出四环节转化链：审美感知（稳住听觉与历史情境）→ 文化理解（史料对照与唱腔拆解）→ 价值辨析（角色任务与两难追问）→ 反思表达（观点陈述与音乐表达）。',
+      '补上证据克制：单次虚拟实验可促发体验、动机与认同的正向关联，但稳定内化必须依靠全过程课程组织与后续实践迁移。'
+    ],
+    answer: [
+      '“欧老师点得非常准，这也是我为什么在第一章就专门划清‘情感体验’和‘价值认同’边界的原因。听一段河南坠子或者看一个三维场景掉眼泪，只是即时情绪唤起，下课可能就散了。”',
+      '“所以我没有把机制简化为‘技术沉浸→直接认同’，而是提出了一条四环节转化链：审美感知→文化理解→价值辨析→反思表达。虚拟仿真先帮学生稳住听觉和历史情境（审美感知），再通过史料对照和唱腔拆解理解人物为什么这样做（文化理解），接着通过角色任务和两难提问迫使学生给出理由（价值辨析），最后落实到观点陈述和音乐表达作业（反思表达）。”',
+      '“而且我在第五章也刻意保持了证据克制：现有横断面和单组数据能够支撑学习体验、动机与文化认同之间存在正向关联，但稳定持久的价值内化，必须靠全过程课程组织与后续实践迁移，而不是靠一次虚拟实验包打天下。”'
+    ],
+    anchor: '第一章第二节四环节生成机理、第五章第一节证据分级边界。'
+  },
+  {
+    id: 'Q3', expert: 'oujian', expertName: '欧健（主席）', chair: true, stars: 5,
+    dimension: '马学科真问题定位',
+    question: '你本来是音乐学博士背景，这篇报告里有很多教学设计、虚拟仿真平台和统计数据。你认为这份研究的核心“真问题”为什么属于马克思主义理论（思想政治教育）学科，而不是教育技术学或音乐教学法？',
+    intent: '作为答辩主席和国社科评审专家，必须确认出站报告牢牢站稳马克思主义理论一级学科和思想政治教育二级学科立场。',
+    outline: [
+      '切清三学科提问边界：音乐教学法问“唱腔听懂没”；教育技术学问“系统好不好用、逼不逼真”。',
+      '亮出思想政治教育真问题：在教育数字化条件下，技术媒介如何重塑高校公共艺术课程的“育人关系”与“价值认同生成条件”，并防范技术展示取代价值引领。',
+      '扣回马理论主线：逻辑起点是马克思主义人的全面发展与立德树人，判断标尺不是点击量，而是审美理解、文化认同与主体性反思——这是从音乐表演转向马理论站最大的学科视角转换。'
+    ],
+    answer: [
+      '“谢谢主席，这是我进站五年一直在回答的根本问题。如果只做音乐教学法，核心问题是‘学生唱腔听懂没’；如果只做教育技术学，核心问题是‘系统好不好用、画面逼不逼真’。”',
+      '“我这份报告立在思想政治教育学科上的真问题是：在教育数字化条件下，技术媒介如何重塑高校公共艺术课程的‘育人关系’与‘价值认同生成条件’，同时如何警惕技术展示取代价值引领。”',
+      '“所以整篇报告的逻辑起点是马克思主义人的全面发展理论与立德树人根本任务，研究焦点始终锁定在‘价值目标统摄技术应用’——技术只是条件、关系和手段，判断它成不成功的标尺不是点击量，而是有没有拓宽学生的审美理解、文化认同与主体性反思。这是我从音乐表演转向马理论站最大的学科视角转换。”'
+    ],
+    anchor: '绪论第一、三节、第一章第一节“赋能”概念界定、结语第一部分核心结论。'
+  },
+  {
+    id: 'Q4', expert: 'linzhiyou', expertName: '林志友', stars: 5,
+    dimension: '三类理论资源层级',
+    question: '你第二章梳理了马克思主义经典作家思想、中国化马克思主义和中华优秀传统文化三块理论资源，这三块在你的研究框架里是并列罗列，还是有严密的内在逻辑层级？',
+    intent: '林志友教授是马理论一级学科带头人、国社科重大首席专家，最看重理论资源之间的学理自洽，反感“拼盘式引用经典”。',
+    outline: [
+      '一口否定并列，给出三层递进定性：元理论根基 → 当代价值方向 → 本土文化载体。',
+      '逐层点题：马恩列回答“音乐美育为何能育人、认同为何在实践中生成”；毛/习回答中国语境下“培养什么人、立什么德”；传统礼乐与中原非遗回答“用什么本土文化形态承载”。',
+      '落到转化闭环：第二章第四节专门写“误区与规避”，把上位命题拆为课程目标、作品问题、情境任务、评价证据四个抓手。'
+    ],
+    answer: [
+      '“谢谢林老师指教。这三块在报告里不是横向并列，而是‘元理论根基—当代价值方向—本土文化载体’的三层递进结构，并且通过第二章第四节统一落到了课程转化上。”',
+      '“第一层，马克思恩格斯关于人的全面发展、实践观和审美解放，以及列宁关于继承人类全部文化财富的论述，回答的是根本学理问题——音乐美育为什么能育人、价值认同为什么必须在实践中生成；第二层，毛泽东延安文艺座谈会讲话到习近平新时代中国特色社会主义思想特别是关于学校美育、课程思政和文化自信的重要论述，回答的是中国语境下的方向问题——高校‘音乐鉴赏’要培养什么人、立什么德；第三层，中国传统礼乐教化和中原非遗曲艺，回答的是内容与话语转化问题——用什么本土文化形态去承载上述价值。”',
+      '“为了避免贴标签，我在第二章第四节还专门写了‘理论资源转化中的误区与规避’，把上位命题拆解为课程目标、作品问题、情境任务和评价证据四个落点。”'
+    ],
+    anchor: '第二章第一至四节、特别是第四节“理论资源的综合转化”。'
+  },
+  {
+    id: 'Q5', expert: 'linzhiyou', expertName: '林志友', stars: 5,
+    dimension: '防范技术异化/拜物教',
+    question: '从马克思主义基本原理来看，虚拟仿真和人工智能技术本身并不是价值中立的。你在推动技术赋能美育的同时，如何从马克思主义视角审视并防范“技术异化”或“技术拜物教”？',
+    intent: '林志友教授兼攻马原，常从技术异化与人的主体性解放高度来检验“技术赋能”选题的哲学深度。',
+    outline: [
+      '先直面风险：虚拟仿真不是天然向善，最易滑向“技术拜物教”——把三维精度、虚拟人数量、访问流量当育人成果，把学生异化为被动点鼠标的操作员。',
+      '亮出三条马原底线：① 纠偏目的倒置（价值目标与音乐问题先于技术选型）；② 守住感性能力（听觉中心、视听协同，防视觉奇观钝化审美）；③ 守住人的主体性（教师掌握价值引导与批判反思，不让渡给算法看板）。'
+    ],
+    answer: [
+      '“林老师这个问题直击要害。我在报告里反复强调：虚拟仿真不是天然向善的工具，它在高校实践中恰恰很容易走向‘技术拜物教’——也就是把三维建模精度、虚拟人数量、平台访问流量本身当成了育人成果，反而把学生变成了被动点击鼠标的操作员。”',
+      '“从马克思人的全面发展与主体性理论出发，克服技术异化必须守住三条底线：第一，目的倒置必须纠偏，价值目标和音乐问题必须先于技术选型，避免‘先做三维场景再硬找思政点’；第二，在认知方式上坚持‘听觉中心、视听协同’，防止视觉奇观挤占学生对音乐本体的审美思考，保护人的感性能力不被技术钝化；第三，在师生关系上坚持教师的价值引导与批判反思主体地位，不把育人判断权让渡给算法或数据看板。”'
+    ],
+    anchor: '第一章第三节风险边界、第三章第三节问题二与问题三、第四章第一节原则三与第三节六。'
+  },
+  {
+    id: 'Q6', expert: 'linzhiyou', expertName: '林志友', stars: 4,
+    dimension: '个案到一般的外推边界',
+    question: '你第五章主要是立足河南师范大学一所地方师范院校，分析河南坠子两个实验和“融智”平台。从特殊个案抽象到高校“音乐鉴赏”课程思政的一般路径，这个理论跨越的适用边界在哪里？',
+    intent: '考察从经验个案上升为一般理论命题的方法自觉，警惕无条件外推。',
+    outline: [
+      '方法定性：绪论与第五章采用嵌入式案例研究的“模式匹配”思路，不宣称统计学样本外推。',
+      '分清“可迁移”与“不照搬”：四层优化路径和“公共底座—内容模块—教学支架”结构具一般性；具体地域题材可替换为江南丝竹、陕北民歌、岭南粤曲。',
+      '亮出硬件边界方案：针对无专项经费的普通院校，给出桌面端/移动端轻量交互替代方案，不绑定高成本VR机房。'
+    ],
+    answer: [
+      '“林老师问得非常严谨，我绝不敢声称一个地方案例就能代表全国所有高校。报告在绪论和第五章第一节都明确采用了嵌入式案例研究的‘模式匹配’思路，而非统计学上的样本外推。”',
+      '“我认为可迁移的是‘结构性框架’，不可机械照搬的是‘具体地域题材’：第一，四层优化路径（规范定向、专业融入、技术适配、系统保障）和‘公共底座—内容模块—教学支架’的三层资源结构具有一般性，其他地区高校完全可以把河南坠子换成江南丝竹、陕北民歌或岭南粤曲；第二，我也明确标出了适用边界——对缺乏专项经费和开发团队的普通院校，我专门在第四、五章提出低技术门槛替代方案（桌面端/移动端轻量交互），不以高昂VR设备作为唯一前提。”'
+    ],
+    anchor: '绪论第四节案例研究定位、第五章第四节“模块化迁移与差异化适配”。'
+  },
+  {
+    id: 'Q7', expert: 'yubaogang', expertName: '余保刚', stars: 5,
+    dimension: '防消费主义与打卡消解',
+    question: '当下青年大学生深受消费主义和短视频浅层娱乐影响，虚拟仿真本身带有很强的视觉奇观和游戏化特征。你如何防范主流意识形态叙事在虚拟仿真课堂里被消解为“打卡式视觉消费”？',
+    intent: '余保刚教授专攻消费主义思潮批判与主流意识形态叙事化传播，这是他最敏锐的切入点。',
+    outline: [
+      '承认痛点：如果学生戴上设备只觉得好玩、打卡拿分就走，英雄叙事和传统文化反而被景观化、消费化了。',
+      '三道制度与设计防线：① 用音乐本体任务卡住浅层浏览（必须听辨唱腔、对比板式、分析人物处境）；② 叙事去符号化，把焦裕禄放回兰考真实历史矛盾与百姓曲艺口吻；③ 评价不唯点击时长，把课堂讨论、价值辨析和反思文本作为核心依据。'
+    ],
+    answer: [
+      '“余老师这个问题我感触特别深，也是我们建设《岳母刺字》和《一片丹心焦裕禄》时最担心的风险——如果学生戴上设备或者点开平台，只觉得画面好玩、打个卡拿个分就走，那不仅没起到育人作用，反而把英雄叙事和传统文化消费化、景观化了。”',
+      '“我们在设计和机制上做了三层防线：第一，用‘音乐本体任务’卡住浅层浏览，学生在虚拟场景里必须完成唱腔听辨、板式对比、人物处境分析，不能只看动画；第二，叙事上拒绝空洞说教和符号化消费，把焦裕禄放在兰考治沙防涝的真实历史矛盾和中原曲艺百姓口吻中去呈现，增强主流意识形态叙事的真实感与共情力；第三，评价上不以访问时长、点击次数论英雄，而是把课堂讨论、价值辨析和反思文本纳入核心评价，倒逼学生从‘看热闹’转向‘真思考’。”'
+    ],
+    anchor: '第一章第二节认知负荷约束、第四章第三节四与第四节五、第五章第二节教学任务设计。'
+  },
+  {
+    id: 'Q8', expert: 'yubaogang', expertName: '余保刚', stars: 5,
+    dimension: '文化认同“知行落差”',
+    question: '你的问卷数据显示，134份样本里中国钢琴音乐文化认同的认知评价均值4.59、情感体验4.48，但行为倾向降到了4.10。从思想政治教育和意识形态认同的规律看，你怎么解释这种“高认知、高情感、低行为”的落差？',
+    intent: '余保刚教授深耕习近平文化思想与认同内化过程，极易抓住报告中最耐人寻味的实证落差发问。',
+    outline: [
+      '先报准数字与稳健性：认知4.593、情感4.475、行为倾向4.100，配对检验显著更低，清洗到112份后格局完全稳定——这恰恰符合思政“知—情—信—行”转化规律。',
+      '三层学理解释：① 认知/情感在课堂触发成本低，而行为倾向（买书、听讲座、加社团）受时间与校园供给条件约束；② 回归显示情感体验对行为倾向有显著正向预测（β=0.504），说明共情是重要桥梁但单靠听赏不够；③ 反向印证第四章路径——必须从课堂情感唤起延伸至课后反思表达、校园美育生态与师范生实践。'
+    ],
+    answer: [
+      '“谢谢余老师专门关注到这组数据！认知4.593、情感4.475、行为倾向4.100，并且配对检验显著低于前两项，清洗到112份敏感性样本后格局完全稳定。这组落差其实特别符合思想政治教育里‘知—情—信—行’转化的现实规律。”',
+      '“原因主要有三点：第一，认知赞同和情感喜欢在课堂情境中触发成本较低，但行为倾向（比如主动买书、听讲座、加社团、持续研习）涉及时间成本、校园文化供给和现实参与条件，不是一门课单方面就能撬动的；第二，我们在回归分析里发现情感体验对行为倾向有显著正向预测（β=0.504），说明情感共鸣确实是通向行为转化的重要桥梁，但单靠课堂听赏还不够；第三，这恰恰反过来印证了报告第四章的结论——课程思政不能止于课堂内的‘情感唤起’，必须向课后的反思表达、校园美育社团和师范生未来教学实践延伸。”'
+    ],
+    anchor: '第五章第三节表5-2与表5-3、附录B统计分析。'
+  },
+  {
+    id: 'Q9', expert: 'yubaogang', expertName: '余保刚', stars: 4,
+    dimension: '审美自律与价值引领张力',
+    question: '音乐鉴赏首先要讲艺术审美自律，课程思政又要讲意识形态价值引领，这两者在教学现场往往存在内在张力。你的虚拟仿真设计是如何整合这种张力的？',
+    intent: '余保刚教授发过《我国主流意识形态传播的内在张力及其叙事整合》，同时熟谙文艺与思政结合，看重“化张力为合力”。',
+    outline: [
+      '点破张力根源：“两张皮”——前半节讲音乐技巧，最后五分钟突然生硬拔高喊口号，引发学生逆反。',
+      '核心整合路径：让价值问题“内生”在音乐叙事结构里，而不是“外挂”在作品外面。',
+      '举河南坠子实例：唱腔抑扬、坠胡苍凉音色、中原方言口吻本身就承载百姓对家国大义与好干部的朴素评价；虚仿先帮学生“听出味道、听懂人物”，再自然渡向历史语境与价值追问。'
+    ],
+    answer: [
+      '“余老师说到点子上了，张力的根源在于很多实践搞成了‘两张皮’——前半节课讲音乐技巧，最后五分钟突然生硬拔高喊口号，学生自然反感。”',
+      '“我们的整合思路是把价值问题内生在音乐叙事结构里，而不是外挂在作品外面。比如在河南坠子作品里，唱腔的抑扬顿挫、坠胡的苍凉音色、中原方言的叙事语气，本身就承载着民间老百姓对家国大义、对好干部的朴素情感评价。虚拟仿真通过重建历史现场与表演情境，让学生先在音乐审美上‘听出味道、听懂人物’，再自然过渡到历史语境与价值追问。这时候，审美越深入，价值认同反而越扎实，艺术规律和思政引领就不再打架了。”'
+    ],
+    anchor: '第一章第二节审美与思政耦合规律、第四章第二节专业教学融入路径。'
+  },
+  {
+    id: 'Q10', expert: 'jiangzhanfeng', expertName: '蒋占峰', stars: 5,
+    dimension: '课程思政与思政课分工',
+    question: '你的案例里用了《一片丹心焦裕禄》，思政必修课也在讲焦裕禄精神。你如何清晰界定“音乐鉴赏”课程思政与思政必修课的本质分工，防止把音乐通识课上成另一门思政课？',
+    intent: '蒋占峰院长是省高校课程思政示范中心主任，对“课程思政≠思政课程、严防专业课思政化”的红线要求极高。',
+    outline: [
+      '先锚定章节：第一章第一节专门做了“课程思政与思政课程的辩证比较”——同向同行、绝不混淆。',
+      '划清两者主责：思政必修课是主渠道、显性教育，重在“以理服人、系统建构”焦裕禄精神的历史脉络与科学内涵；音乐鉴赏课程思政是隐性浸润，必须守住音乐本体，从唱腔形态、叙事结构、地方音乐风格切入。',
+      '一句收束：思政课“以理服人”，音乐鉴赏“以美育人、以情动人、理在美中”，一显一隐、各守其位才成协同。'
+    ],
+    answer: [
+      '“谢谢蒋院长！这个问题我在第一章第一节专门做了‘课程思政与思政课程的辩证比较’。两者同向同行，但分工绝不能混淆。”',
+      '“思政必修课是主渠道、显性教育，侧重把焦裕禄精神的历史脉络、科学内涵、时代价值做系统理论阐释；而‘音乐鉴赏’课程思政是隐性浸润与专业赋能，它绝不能丢掉音乐学科本体，而是要从非遗曲艺河南坠子的唱腔形态、叙事结构、地方音乐风格切入，让学生通过‘听见中原老百姓怎样用自己的民间艺术传唱焦裕禄’，获得思政理论课难以替代的感性体验与文化亲近感。”',
+      '“简单说，思政课重在‘以理服人、系统建构’，音乐鉴赏课程思政重在‘以美育人、以情动人、理在美中’，一显一隐、各守其位才能真正协同。”'
+    ],
+    anchor: '第一章第一节三“课程思政与思政课程的辩证比较”、第四章第一节原则二与原则四。'
+  },
+  {
+    id: 'Q11', expert: 'jiangzhanfeng', expertName: '蒋占峰', stars: 4,
+    dimension: '离队推广与可持续机制',
+    question: '你这套成果在咱们师大已经拿了省级验收优秀、省教创赛一等奖和“人工智能+”虚拟仿真拟立项，平台也有6152次访问、校外占53.5%。但如果离开你们这个跨学科团队，其他高校或普通音乐教师怎么用起来？可持续发展卡在哪里？',
+    intent: '蒋占峰院长站在示范中心和全省推广站位，最关心成果能否走出“比赛获奖盆景”，形成可复制制度。',
+    outline: [
+      '先亮清醒态度：报告刻意区分“平台被访问（校外53.5%、991人次）”与“高质量课程推广”——点进来不等于上好课。',
+      '四条离队可复制条件：① 不只给软件链接，打包成“公共底座—内容模块—教学支架”三层教学包（含脚本与评价标准）；② 桌面/移动端轻量化适配，不卡死在VR机房；③ 借示范中心与教研室固化跨院协同，不做参赛临时拼队；④ 建轻运维、版本迭代与版权/传承人授权机制。'
+    ],
+    answer: [
+      '“蒋院长问到了我们最清醒的地方。我们在第五章里刻意把‘平台被访问（校外53.5%、991人次）’和‘真正高质量课程推广’做了区分——能点进来不等于别人就能上好课。”',
+      '“所以我总结了离开原团队可持续推广的四个必要条件：第一，不能只交一个软件链接，必须把配套的教师使用指南、任务脚本、评价标准打包成‘公共底座—内容模块—教学支架’三层开源式教学包，降低外校教师的转化门槛；第二，提供桌面端、移动端轻量化适配，不卡死在昂贵的VR机房；第三，通过课程思政示范中心、教研室和跨院协同机制把音乐教师、思政教师和技术团队固化下来，不能只在报项目、打比赛时临时拼队；第四，建立轻运维与内容迭代机制，像我们从1.0到2.0再到‘融智’智能体那样滚动更新，同时做好版权和传承人授权。”'
+    ],
+    anchor: '第三章第三节问题六、第五章第三节与第四节“推广价值与可持续发展分析”。'
+  },
+  {
+    id: 'Q12', expert: 'jiangzhanfeng', expertName: '蒋占峰', stars: 4,
+    dimension: '师范生与大中小学一体化',
+    question: '我们是地方师范大学，修读“音乐鉴赏”的大量学生将来是中小学教师。从大中小学思政课一体化和师范生培养的角度，你这项研究还有怎样的延伸价值？',
+    intent: '蒋占峰院长是省大中小学思政课一体化指导组组长，这是帮你亮出地方师范院校独特站位的超级加分题。',
+    outline: [
+      '点出“地方师范院校”场域定位的深意：双重育人效应——当下涵养大学生审美与文化自信，长远辐射基础教育讲台。',
+      '具象化传导链路：师范生在大学里亲身体验“中原非遗＋红色音乐＋数字技术”怎么融进审美课堂，入职中小学后能把“以美培元、润物无声”的方法带进基础教育课堂与校园文化。',
+      '紧扣大中小学思政一体化：地方师大是高教与基教衔接枢纽，出站后计划把模块化资源进一步向中小学美育思政延伸。'
+    ],
+    answer: [
+      '“谢谢蒋院长给这个非常好的视角！其实这也是我全篇把研究场域锁定在‘地方师范院校’的重要考量。”',
+      '“地方师范院校的公共美育课具有‘双重育人’效应：当下是在涵养大学生的审美素养和文化自信；长远看，今天课堂里的师范生，明天就是走上基础教育讲台的中小学教师。他们在大学里亲身经历过怎样把中原非遗曲艺、红色音乐文化与数字技术有机融合进审美体验，未来进入中小学后，就能把这种‘以美培元、润物无声’的育人理念和方法带进基础教育课堂、校园文化和班级活动。”',
+      '“从大中小学思政课一体化看，地方师范院校正是衔接高等教育与基础教育的关键枢纽，出站后我也很希望把这套模块化资源进一步向中小学美育与思政一体化延伸。”'
+    ],
+    anchor: '第一章第一节二“高校‘音乐鉴赏’课程的育人属性解析”（地方师范院校双重使命）、结语展望。'
+  },
+  {
+    id: 'Q13', expert: 'wangcong', expertName: '王聪', stars: 5,
+    dimension: '科学证据观与因果边界',
+    question: '从科学证据观和逻辑严密性来看，你第五章的两个实证——96份学习动机是单组前后测、没有对照组，134份文化认同是横断面问卷且测的是中国钢琴音乐而非河南坠子实验本身。你凭什么用这两组证据来支撑“虚拟仿真赋能音乐鉴赏课程思政”这个结论？有没有越级因果推论？',
+    intent: '王聪老师专攻分析哲学、逻辑哲学与《奎因的科学证据观》，这是全场最硬核、含金量最高的专业直球，答好直接封神！',
+    outline: [
+      '先大方承认逻辑红线：若拿单组前后测和横断面问卷宣称“证明了虚拟仿真必然导致价值认同提升”，确实构成越级因果推论。',
+      '亮出“四层证据分级与边界自限”策略：① 96份单组前后测（Z=−8.516, p<0.001, R²=0.831）只用来说明阶段性积极关联，并明示无对照、新颖性效应、教师混淆等替代解释；② 134份（清洗112份）中国钢琴问卷明确定位为“大学生中国音乐文化认同基线结构特征”，而非河南坠子直接后测。',
+      '总括三角互证逻辑：官方验收（建设层）＋平台日志（行为层）＋动机前后测（心理关联层）＋文化认同调查（基线结构层）互相校正，只说证据真正托得住的话。'
+    ],
+    answer: [
+      '“非常感谢王老师这记特别精准的逻辑检验！坦率讲，如果我拿着单组前后测和横断面问卷去宣称‘证明了虚拟仿真必然导致价值认同提升’，那确实构成了严重的越级因果推论。”',
+      '“所以我在这份报告里采取了非常严格的‘多源证据分级与边界自限’策略：第一，96份单组前后测（Z=−8.516, p<0.001, R²=0.831）我只用它说明‘在特定教学情境下，虚拟仿真体验与非遗学习动机的正向变化存在阶段性关联’，并明确列出了缺乏随机对照、新颖性效应和教师引导混淆等替代解释；第二，134份（敏感性清洗112份）中国钢琴音乐文化认同问卷，我明确界定它不是河南坠子实验的直接后测，而是用来检视地方高校大学生中国音乐文化认同的‘基线结构特征’——也就是揭示认知、情感与行为倾向三者的不均衡及情感中介关联，从而为第四章优化路径提供经验参照。”',
+      '“换句话说，第五章不是靠单一统计量做强因果宣称，而是用官方验收认定（建设层）＋平台运行日志（行为层）＋动机前后测（心理层）＋文化认同结构调查（基线层）四层不同性质的证据做三角互证和互相校正，只说证据真正托得住的话。”'
+    ],
+    anchor: '第五章第一节“证据分级与证据边界”、第五章第三节表5-1至表5-3、结语“研究限度”。'
+  },
+  {
+    id: 'Q14', expert: 'wangcong', expertName: '王聪', stars: 5,
+    dimension: 'AI多智能体伦理与责任',
+    question: '你第五章引入了“融智”多智能体平台（主导Agent＋专业Bot群）。从人工智能哲学和教育伦理看：AI智能体能够承担“思想政治价值引导”吗？如果它对历史人物或非遗文化出现幻觉或价值偏差，责任主体是谁？',
+    intent: '王聪老师深耕人工智能哲学与伦理学，极度看重人机协同中的主体性边界、算法幻觉与责任归属。',
+    outline: [
+      '第一句鲜明表态：AI智能体不能、也不应成为思想政治教育的价值判断主体。',
+      'AI哲学定性＋角色限权：大模型基于概率统计与模式匹配，不具历史实践主体性与道德承担能力；“融智”智能体只做“辅助支架”（检索、背景提示、追问触发、过程留痕），核心价值澄清与是非判断必须由教师主导并复核。',
+      '亮出表5-4三重审查与责任归属：上线前经思政专家＋音乐教师＋传承人把关，区分史实/传说/艺术改编；运行中数据匿名化＋人工纠偏闭环；最终教育责任主体永远是人（教师与建设机构），不是算法。'
+    ],
+    answer: [
+      '“王老师问到了人工智能进入课程思政最底层的伦理红线。我的明确立场是：AI智能体不能、也不应成为思想政治教育的价值判断主体。”',
+      '“从人工智能哲学看，大语言模型和智能体运行在概率统计与模式匹配之上，并不具备真正的历史实践主体性与道德承担能力。因此在‘融智’平台设计中，我们把智能体的角色严格限定在‘辅助支架’——承担唱腔知识检索、历史背景提示、多视角追问触发和过程轨迹记录；涉及核心价值澄清、历史是非判断以及敏感议题引导，必须由教师主导并保留教师复核机制。”',
+      '“至于幻觉与偏差的责任，我在第五章第四节专门建了表5-4‘伦理、文化与技术三重审查框架’：内容上线前必须经思政专家、音乐教师和非遗传承人把关，明确区分史实、传说与艺术改编；运行中保留学生数据匿名化与教师人工纠偏闭环，最终的教育责任主体始终是人（教师与课程建设机构），而不是算法。”'
+    ],
+    anchor: '第四章第三节六、第五章第二节“融智”平台机制、第五章第四节表5-4三重审查框架。'
+  },
+  {
+    id: 'Q15', expert: 'wangcong', expertName: '王聪', stars: 4,
+    dimension: '“赋能”概念操作界定',
+    question: '你全文高频使用“赋能”这个概念，但日常话语里“赋能”常常被泛用成“只要用了技术就是赋能”。你在逻辑上如何清晰区分“技术被使用”和“真正的教育赋能”？',
+    intent: '分析哲学出身的专家最在意核心概念的清晰界定，严防概念漂移与循环定义。',
+    outline: [
+      '接住靶点：报告专门防范“由技术被使用越级推论为育人有效”的逻辑滑坡。',
+      '切清概念边界：搬课件、建三维、几千次点击只叫“技术接入”或“技术被使用”。',
+      '给出“教育赋能”四项充要约束：① 价值与课程目标统摄；② 重构原本难进的音乐历史情境与交互；③ 触发可观察的审美理解、文化辨析与反思表达；④ 通过认知负荷、伦理与资源公平边界检验。'
+    ],
+    answer: [
+      '“谢谢王老师，这正是我在第一章和第四章里专门防范的‘由技术被使用越级推论为育人有效’的逻辑滑坡。”',
+      '“在报告中，我对‘赋能’做了条件性、关系性和边界性的操作界定：单纯把课件搬上网、建一个三维场景或者产生几千次平台点击，只叫‘技术接入’或‘技术被使用’；只有当技术同时满足四个条件——①被明确的课程与价值目标统摄，②重构了原本难以进入的音乐历史文化情境与交互条件，③触发了学生可观察的审美理解、文化辨析与反思表达，④经受住了认知负荷、内容伦理与资源公平的边界检验——才构成实质意义上的‘教育赋能’。”'
+    ],
+    anchor: '第一章第一节五“复合内涵界定”、第四章第三节四（过程数据四条件）、结语第一部分。'
+  },
+  {
+    id: 'Q16', expert: 'common', expertName: '收官必考', stars: 5,
+    dimension: '出站后后续研究规划',
+    question: '你在报告结语里很诚实地说现有实证还不能做强因果推断，也没有长周期追踪。那出站之后，你打算怎样把这项研究继续往前推？',
+    intent: '出站答辩尾声高频收官题，考察学术成长视野、问题延续性与可落地科研规划。',
+    outline: [
+      '第一条线（实证升级）：补齐准实验对照班与纵向追踪，在同一批学生中打通河南坠子虚仿实验与前后测文化认同、课后行为追踪，直接补上当前局限。',
+      '第二条线（项目依托）：依托刚拟立项的河南省2026年度“人工智能+”虚拟仿真实验教学项目，深化多智能体人机协同与师范生AI美育教学转化能力研究。',
+      '第三条线（成果产出）：把理论模式与实证数据提炼为高水平期刊论文，并进一步冲刺国家级科研项目。'
+    ],
+    answer: [
+      '“谢谢各位老师！出站不是这个课题的终点，恰恰是实证升级的起点。下一步我计划沿着三条线把这份研究做深：第一，补齐严谨的准实验与纵向追踪证据，在后续学期设置实验班与对照班，并在同一批学生中把河南坠子等虚拟仿真实验与前后测文化认同、行为追踪真正打通，解决当前数据口径分离和无对照的局限；第二，依托刚刚拟立项的河南省2026年度‘人工智能+’虚拟仿真实验教学项目，深化多智能体人机协同机制，重点研究师范生在AI辅助下的美育教学转化能力；第三，把现有模式提炼为高水平期刊论文并继续申报高层次科研项目。”'
+    ],
+    anchor: '结语第三部分“研究限度与后续展望”。'
+  }
+];
+
+const PROF_LABELS = ['尚未掌握', '初窥门径', '基本熟练', '熟练掌握', '融会贯通'];
+const PROF_CLASSES = ['l0', 'l1', 'l2', 'l3', 'l4'];
+const STORAGE_KEY = 'postdoc_defense_qa_state_v1';
+const TTS_KEY = 'postdoc_defense_qa_tts_v1';
+
+let currentFilter = 'all';
+let currentMode = 'smart';
+let currentQ = null;
+let stage = 0;
+let seqIdx = 0;
+let ttsEnabled = localStorage.getItem(TTS_KEY) === '1';
+let speakSeq = 0;
+let timerSec = 90;
+let timerId = null;
+
+function loadState() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) { return {}; }
+}
+function saveState(s) { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); }
+function getQState(id) { const s = loadState(); return s[id] || { proficiency: -1, count: 0 }; }
+function setQState(id, prof) {
+  const s = loadState();
+  if (!s[id]) s[id] = { proficiency: -1, count: 0 };
+  s[id].proficiency = prof;
+  s[id].count = (s[id].count || 0) + 1;
+  saveState(s);
+}
+function getPool() {
+  return currentFilter === 'all' ? QUESTIONS : QUESTIONS.filter(q => q.expert === currentFilter);
+}
+function pickWeighted(pool, excludeId) {
+  const candidates = pool.length > 1 && excludeId ? pool.filter(q => q.id !== excludeId) : pool;
+  const weights = candidates.map(q => {
+    const st = getQState(q.id);
+    let w = 0.7 + (q.stars / 5) * 0.4;
+    if (st.proficiency === -1) w *= 4.2;
+    else w *= (5 - st.proficiency) * 1.5;
+    if (st.count >= 2 && st.proficiency <= 1) w *= 1.6;
+    w *= 0.85 + Math.random() * 0.3;
+    return { q, w };
+  });
+  const total = weights.reduce((a, b) => a + b.w, 0);
+  let r = Math.random() * total;
+  for (const item of weights) {
+    r -= item.w;
+    if (r <= 0) return item.q;
+  }
+  return weights[weights.length - 1].q;
+}
+function speakText(text) {
+  if (!window.speechSynthesis) return;
+  const seq = ++speakSeq;
+  window.speechSynthesis.cancel();
+  setTimeout(() => {
+    if (seq !== speakSeq) return;
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'zh-CN';
+    u.rate = 1.06;
+    window.speechSynthesis.speak(u);
+  }, 60);
+}
+function stopSpeak() { if (window.speechSynthesis) window.speechSynthesis.cancel(); }
+function toggleTTS() {
+  ttsEnabled = !ttsEnabled;
+  localStorage.setItem(TTS_KEY, ttsEnabled ? '1' : '0');
+  updateTTSBtn();
+  if (!ttsEnabled) stopSpeak();
+}
+function updateTTSBtn() {
+  const b = document.getElementById('ttsToggleBtn');
+  b.textContent = ttsEnabled ? '🔊 朗读：开' : '🔇 朗读：关';
+  b.classList.toggle('active', ttsEnabled);
+}
+function formatSec(s) {
+  return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+}
+function updateTimerUI() {
+  const el = document.getElementById('timerDisplay');
+  el.textContent = formatSec(timerSec);
+  el.classList.toggle('warn', timerSec <= 15);
+  document.getElementById('timerBtn').textContent = timerId ? '暂停' : '开始';
+}
+function toggleTimer() {
+  if (timerId) { clearInterval(timerId); timerId = null; updateTimerUI(); return; }
+  if (timerSec <= 0) timerSec = 90;
+  timerId = setInterval(() => {
+    timerSec--;
+    if (timerSec <= 0) { timerSec = 0; clearInterval(timerId); timerId = null; }
+    updateTimerUI();
+  }, 1000);
+  updateTimerUI();
+}
+function resetTimer() {
+  if (timerId) { clearInterval(timerId); timerId = null; }
+  timerSec = 90;
+  updateTimerUI();
+}
+function renderStats() {
+  const s = loadState();
+  let practiced = 0, mastered = 0, totalCount = 0;
+  QUESTIONS.forEach(q => {
+    const st = s[q.id] || { proficiency: -1, count: 0 };
+    if (st.proficiency >= 0) practiced++;
+    if (st.proficiency >= 3) mastered++;
+    totalCount += st.count || 0;
+  });
+  const rate = practiced ? Math.round(mastered / QUESTIONS.length * 100) : 0;
+  document.getElementById('statsGrid').innerHTML = `
+    <div class="stat-card"><div class="num">${practiced}<span style="font-size:13px;color:#8c96a8">/${QUESTIONS.length}</span></div><div class="lbl">已练题数</div></div>
+    <div class="stat-card"><div class="num green">${mastered}</div><div class="lbl">熟练掌握以上</div></div>
+    <div class="stat-card"><div class="num accent">${rate}%</div><div class="lbl">全局掌控率</div></div>
+    <div class="stat-card"><div class="num">${totalCount}</div><div class="lbl">累计演练次</div></div>
+  `;
+}
+function renderFilters() {
+  document.getElementById('filterRow').innerHTML = EXPERTS.map(e => {
+    const cnt = e.key === 'all' ? QUESTIONS.length : QUESTIONS.filter(q => q.expert === e.key).length;
+    return `<button class="chip ${currentFilter === e.key ? 'active' : ''}" onclick="setFilter('${e.key}')">${e.label} (${cnt})</button>`;
+  }).join('');
+}
+function setFilter(key) {
+  currentFilter = key;
+  seqIdx = 0;
+  renderFilters();
+  const pool = getPool();
+  renderQuestion(currentMode === 'smart' ? pickWeighted(pool) : pool[0]);
+}
+function setMode(mode) {
+  currentMode = mode;
+  ['smart', 'seq', 'recite'].forEach(m => {
+    document.getElementById('mode' + m.charAt(0).toUpperCase() + m.slice(1)).classList.toggle('active', m === mode);
+  });
+  const pool = getPool();
+  if (mode === 'recite') {
+    if (!currentQ || !pool.some(x => x.id === currentQ.id)) currentQ = pool[0];
+    stage = 2;
+    renderQuestion(currentQ, true);
+  } else if (mode === 'seq') {
+    seqIdx = Math.max(0, pool.findIndex(x => currentQ && x.id === currentQ.id));
+    renderQuestion(pool[seqIdx]);
+  } else {
+    renderQuestion(pickWeighted(pool, currentQ && currentQ.id));
+  }
+}
+function renderStars(n) {
+  let out = '<span class="stars">';
+  for (let i = 0; i < 5; i++) out += `<span class="${i < n ? 'on' : ''}">★</span>`;
+  return out + '</span>';
+}
+function renderQuestion(q, keepStage) {
+  stopSpeak();
+  resetTimer();
+  currentQ = q;
+  stage = currentMode === 'recite' ? 2 : (keepStage ? stage : 0);
+  const st = getQState(q.id);
+  const pool = getPool();
+  const posInPool = pool.findIndex(x => x.id === q.id);
+
+  const histHtml = st.proficiency >= 0
+    ? `<span class="q-badge ${PROF_CLASSES[st.proficiency]}">上次：${PROF_LABELS[st.proficiency]}</span><span style="font-size:12px;color:var(--text2)">已练 ${st.count} 次</span>`
+    : `<span class="q-badge none">尚未练习</span>`;
+
+  const avatarChar = q.expertName.slice(0, 1);
+
+  document.getElementById('mainArea').innerHTML = `
+    <div class="card anim-in">
+      <div class="card-top">
+        <div class="expert-pill ${q.chair ? 'chair' : ''}">
+          <span class="expert-avatar">${avatarChar}</span>
+          <span>${q.expertName} · ${q.dimension}</span>
+        </div>
+        <div class="card-right-meta">
+          <span class="qid">${q.id}</span>
+          ${renderStars(q.stars)}
+        </div>
+      </div>
+
+      <div class="stepper">
+        <div class="step-dot ${stage === 0 ? 'current' : 'done'}">① 看题目</div>
+        <div class="step-dot ${stage === 1 ? 'current' : (stage > 1 ? 'done' : '')}">② 拆思路</div>
+        <div class="step-dot ${stage === 2 ? 'ans-current' : ''}">③ 对答案</div>
+      </div>
+
+      <div class="section-block" style="margin-top:6px;">
+        <div class="section-head">
+          <span class="section-tag tag-q">一、评委提问</span>
+          <button class="speak-mini" onclick="speakPart('q')">🔊 朗读题目</button>
+        </div>
+        <div class="question-text">${q.question}</div>
+        <div class="history-bar">${histHtml}</div>
+      </div>
+
+      <div class="section-block">
+        <div class="idea-box ${stage >= 1 ? 'show' : ''}" id="ideaBox">
+          <div class="section-head">
+            <span class="section-tag tag-idea">二、答题思路（先搭骨架）</span>
+            <button class="speak-mini" onclick="speakPart('idea')">🔊 朗读思路</button>
+          </div>
+          <div class="intent-line"><strong>考官用意：</strong>${q.intent}</div>
+          <ul class="idea-list">
+            ${q.outline.map((item, idx) => `<li><span class="idea-num">${idx + 1}</span><span>${item}</span></li>`).join('')}
+          </ul>
+          <div class="anchor-line"><strong>报告锚点：</strong>${q.anchor}</div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="ans-box ${stage >= 2 ? 'show' : ''}" id="ansBox">
+          <div class="section-head">
+            <span class="section-tag tag-ans">三、口语直答参考</span>
+            <button class="speak-mini" onclick="speakPart('ans')">🔊 朗读答案</button>
+          </div>
+          ${q.answer.map(p => `<p class="ans-para">${p}</p>`).join('')}
+        </div>
+      </div>
+
+      <div class="action-bar" id="actionBar">
+        ${stage === 0 ? `
+          <button class="btn btn-idea" onclick="showIdea()">💡 查看答题思路</button>
+          <button class="btn btn-ghost btn-sm" onclick="showAnswerDirect()">直接看思路+答案</button>
+          <button class="btn btn-ghost btn-sm" onclick="nextQuestion()">换一题</button>
+        ` : stage === 1 ? `
+          <button class="btn btn-ans" onclick="showAnswer()">📝 查看参考答案</button>
+          <button class="btn btn-ghost btn-sm" onclick="nextQuestion()">先跳过</button>
+        ` : `
+          <button class="btn btn-navy btn-sm" onclick="nextQuestion()">下一题 →</button>
+          ${currentMode !== 'recite' ? `<button class="btn btn-ghost btn-sm" onclick="collapseCard()">重新默答本题</button>` : ''}
+        `}
+      </div>
+
+      <div class="kbd-hint">键盘快捷键：按 <strong>Space 空格</strong> 逐步展开（题目 → 思路 → 答案），按 <strong>→</strong> 切下一题</div>
+
+      <div class="prof-wrap ${stage >= 2 ? 'show' : ''}" id="profWrap">
+        <div class="prof-title">给这道题打个掌握分（系统将自动加权复训薄弱题）：</div>
+        <div class="prof-grid">
+          ${PROF_LABELS.map((lbl, i) => `
+            <button class="prof-btn ${PROF_CLASSES[i]}" onclick="rateQuestion(${i})">
+              ${lbl}<span class="lv">Lv.${i + 1}</span>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+
+      ${currentMode !== 'smart' ? `
+        <div class="seq-nav">
+          <button class="btn btn-ghost btn-sm" onclick="stepSeq(-1)">← 上一题</button>
+          <span style="font-size:12.5px;color:var(--text2);font-weight:600">第 ${posInPool + 1} / ${pool.length} 题</span>
+          <button class="btn btn-ghost btn-sm" onclick="stepSeq(1)">下一题 →</button>
+        </div>
+      ` : ''}
+    </div>
+  `;
+
+  if (ttsEnabled) speakPart('q');
+}
+function speakPart(part) {
+  if (!currentQ) return;
+  if (part === 'q') speakText(currentQ.question);
+  if (part === 'idea') speakText('答题思路。' + currentQ.outline.join('。'));
+  if (part === 'ans') speakText(currentQ.answer.join(''));
+}
+function showIdea() {
+  stage = 1;
+  renderQuestion(currentQ, true);
+  if (ttsEnabled) speakPart('idea');
+}
+function showAnswer() {
+  stage = 2;
+  renderQuestion(currentQ, true);
+  if (ttsEnabled) speakPart('ans');
+}
+function showAnswerDirect() {
+  stage = 2;
+  renderQuestion(currentQ, true);
+  if (ttsEnabled) speakPart('ans');
+}
+function collapseCard() {
+  stage = 0;
+  renderQuestion(currentQ, true);
+}
+function rateQuestion(level) {
+  if (!currentQ) return;
+  setQState(currentQ.id, level);
+  renderStats();
+  nextQuestion();
+}
+function stepSeq(delta) {
+  const pool = getPool();
+  const idx = pool.findIndex(x => currentQ && x.id === currentQ.id);
+  const next = (idx + delta + pool.length) % pool.length;
+  seqIdx = next;
+  renderQuestion(pool[next]);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function nextQuestion() {
+  const pool = getPool();
+  if (currentMode === 'smart') {
+    const allDone = pool.every(q => getQState(q.id).proficiency >= 3);
+    if (allDone && pool.length > 0 && currentFilter === 'all') {
+      showCompletion();
+      return;
+    }
+    renderQuestion(pickWeighted(pool, currentQ && currentQ.id));
+  } else {
+    stepSeq(1);
+    return;
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function showCompletion() {
+  stopSpeak();
+  const s = loadState();
+  let total = 0;
+  QUESTIONS.forEach(q => total += (s[q.id]?.count || 0));
+  document.getElementById('mainArea').innerHTML = `
+    <div class="card completion anim-in">
+      <div class="trophy">🏆</div>
+      <h2 style="color:var(--navy);margin-bottom:8px;">16道委员会定制题全部达标！</h2>
+      <p style="color:var(--text2);font-size:14px;margin-bottom:20px;">全部题目已达“熟练掌握”或以上，累计演练 ${total} 次。周五上午 8:30 平原楼 201，稳赢！</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-navy" onclick="continueRandom()">继续随机巩固</button>
+        <button class="btn btn-ghost" onclick="confirmReset()">清空记录重新刷</button>
+      </div>
+    </div>
+  `;
+}
+function continueRandom() {
+  renderQuestion(pickWeighted(getPool(), currentQ && currentQ.id));
+}
+function openDash() {
+  renderDashboard();
+  document.getElementById('dashOverlay').classList.add('show');
+}
+function closeDash() { document.getElementById('dashOverlay').classList.remove('show'); }
+function renderDashboard() {
+  const groups = EXPERTS.filter(e => e.key !== 'all');
+  document.getElementById('expertBars').innerHTML = groups.map(g => {
+    const qs = QUESTIONS.filter(q => q.expert === g.key);
+    let sum = 0, cnt = 0;
+    qs.forEach(q => {
+      const st = getQState(q.id);
+      if (st.proficiency >= 0) { sum += st.proficiency + 1; cnt++; }
+    });
+    const avg = cnt ? (sum / qs.length) : 0;
+    const pct = Math.round(avg / 5 * 100);
+    const color = pct >= 75 ? '#1e824c' : pct >= 45 ? '#c88a12' : '#9e1b32';
+    return `
+      <div class="bar-row">
+        <div class="bar-meta"><span><strong>${g.label}</strong>（${qs.length}题）</span><span>${pct}%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${color}"></div></div>
+      </div>
+    `;
+  }).join('');
+
+  const sorted = [...QUESTIONS].sort((a, b) => getQState(a.id).proficiency - getQState(b.id).proficiency);
+  document.getElementById('qDetailList').innerHTML = sorted.map(q => {
+    const st = getQState(q.id);
+    const badge = st.proficiency >= 0
+      ? `<span class="q-badge ${PROF_CLASSES[st.proficiency]}">${PROF_LABELS[st.proficiency]}</span>`
+      : `<span class="q-badge none">未练</span>`;
+    return `
+      <div class="q-list-item" onclick="jumpTo('${q.id}')">
+        <span class="id">${q.id}</span>
+        <span class="who">${q.expertName.replace('（主席）','')}</span>
+        <span class="title" title="${q.question}">${q.dimension}｜${q.question}</span>
+        ${badge}
+      </div>
+    `;
+  }).join('');
+}
+function jumpTo(id) {
+  closeDash();
+  currentFilter = 'all';
+  renderFilters();
+  const target = QUESTIONS.find(q => q.id === id);
+  if (target) {
+    renderQuestion(target);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+function openCheat() {
+  document.getElementById('expertProfiles').innerHTML = EXPERTS.filter(e => e.key !== 'all' && e.key !== 'common').map(e => `
+    <div class="cheat-card">
+      <h4>${e.label}</h4>
+      <div class="meta">${e.role}</div>
+      <p><strong>底色：</strong>${e.bg}</p>
+      <p style="margin-top:4px;"><strong>高概率靶点：</strong>${e.target}</p>
+    </div>
+  `).join('');
+  document.getElementById('cheatOverlay').classList.add('show');
+}
+function closeCheat() { document.getElementById('cheatOverlay').classList.remove('show'); }
+function confirmReset() {
+  if (confirm('确定清空全部练习进度与掌握度记录吗？')) {
+    localStorage.removeItem(STORAGE_KEY);
+    closeDash();
+    renderStats();
+    renderQuestion(pickWeighted(getPool()));
+  }
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeDash(); closeCheat(); }
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+  if (e.key === ' ') {
+    e.preventDefault();
+    if (stage === 0) showIdea();
+    else if (stage === 1) showAnswer();
+  }
+  if (e.key === 'ArrowRight') nextQuestion();
+  if (e.key === 'ArrowLeft' && currentMode !== 'smart') stepSeq(-1);
+});
+
+updateTTSBtn();
+updateTimerUI();
+renderStats();
+renderFilters();
+renderQuestion(pickWeighted(getPool()));
+</script>
+</body>
+</html>
